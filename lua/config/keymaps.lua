@@ -2,8 +2,8 @@ local function create_opts(extra_opts)
   local defaults = { silent = true }
 
   extra_opts = extra_opts or {}
-  local opts = {}
-  for k, v in pairs(defaults) do
+  local opts = defaults
+  for k, v in pairs(extra_opts) do
     opts[k] = extra_opts[k] or v -- Allows overwrite
   end
 
@@ -32,6 +32,16 @@ end, create_opts())
 map("n", "<C-d>", "<C-d>zz", create_opts())
 map("n", "<C-u>", "<C-u>zz", create_opts())
 map("t", "<Esc><Esc>", "<C-\\><C-n>", create_opts())
+
+map("n", "<Leader>Gf", function()
+  vim.cmd("let @+=expand('%:p')")
+  vim.cmd("let @*=expand('%:p')")
+end,create_opts({desc = "copy file path"}))
+map("n", "<Leader>Gd", function()
+  vim.cmd("let @+=expand('%:p:h')")
+  vim.cmd("let @*=expand('%:p:h')")
+end,create_opts({desc = "copy dir path"}))
+
 
 if vim.fn.exists('cmdline("Oil")') then
   map("n", "<Leader>po", "<Cmd>Oil<CR>", create_opts())

@@ -5,3 +5,4 @@
 vim.g.snacks_animate = false
 vim.opt.ls = 2
 vim.o.ruler = true
+vim.g.autoformat = false
